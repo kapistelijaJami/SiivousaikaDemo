@@ -1,10 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [user, setUser] = useState(null);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function checkSession() {
+      const res = await fetch('/api/me', { credentials: 'include' });
+      if (res.ok) {
+        const data = await res.json();
+        setUser(data.user);
+      }
+      setLoading(false);
+    }
+    checkSession();
+  }, []);
 
   async function login(e) {
     e.preventDefault();
@@ -27,6 +40,14 @@ export default function App() {
   async function logout() {
     await fetch('/api/logout', { method: 'POST', credentials: 'include' });
     setUser(null);
+  }
+
+  if (loading) {
+    return (
+      <div className="page">
+        <div className="card">Tarkistetaan istuntoa...</div>
+      </div>
+    );
   }
 
   if (user) {
