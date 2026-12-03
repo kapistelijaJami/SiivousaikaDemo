@@ -2,6 +2,14 @@
   box-sizing: border-box;
 }
 
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
 body {
   margin: 0;
   font-family:
@@ -82,7 +90,6 @@ button.btn {
   padding: 0.6rem 1.2rem;
   border-radius: 4px;
   font-size: 1rem;
-  cursor: pointer;
   width: 100%;
 }
 
@@ -186,7 +193,6 @@ p {
   padding: 0.5rem 1rem;
   border-radius: 4px;
   font-size: 0.9rem;
-  cursor: pointer;
 }
 
 .btn-outline:hover {
