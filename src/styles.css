@@ -287,6 +287,12 @@ h2 {
   margin-bottom: 0.25rem;
 }
 
+.job-card .job-address {
+  color: #777;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
 .job-card .job-service {
   color: #666;
   font-size: 0.8rem;

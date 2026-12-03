@@ -194,6 +194,7 @@ export default function Schedule({ user, onLogout }) {
                             <div className="job-customer">
                               {job.customer_name}
                             </div>
+                            <div className="job-address">{job.address}</div>
                             <div className="job-service">
                               {job.service_name}
                             </div>
