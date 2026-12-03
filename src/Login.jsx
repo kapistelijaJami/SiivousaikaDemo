@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DemoResetButton from "./DemoResetButton.jsx";
 
 export default function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
@@ -67,6 +68,7 @@ export default function Login({ onLoginSuccess }) {
             {loading ? "Lähetetään..." : "Kirjaudu"}
           </button>
         </form>
+        <DemoResetButton className="demo-reset-login" />
       </div>
     </div>
   );

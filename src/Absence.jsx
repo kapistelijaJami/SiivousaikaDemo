@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DemoResetButton from "./DemoResetButton.jsx";
 
 export default function Absence({ user, onLogout }) {
   const [absenceDate, setAbsenceDate] = useState(
@@ -44,6 +45,7 @@ export default function Absence({ user, onLogout }) {
           <span className="top-bar-user">
             {user.email} ({user.role})
           </span>
+          <DemoResetButton onReset={onLogout} />
           <button onClick={handleLogout} className="btn btn-outline">
             Kirjaudu ulos
           </button>

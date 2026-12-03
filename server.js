@@ -151,6 +151,15 @@ app.post('/api/logout', (req, res) => {
   });
 });
 
+app.post('/api/demo-reset', (req, res) => {
+  const result = resetDemoData(db);
+  req.session.destroy(error => {
+    if (error) return res.status(500).json({ error: 'Demon palauttaminen epäonnistui.' });
+    res.clearCookie('connect.sid');
+    res.json({ ok: true, days: result.days.length, jobs: result.jobs });
+  });
+});
+
 // ---- Schedule endpoints ----
 
 app.get('/api/schedule', requireRole('supervisor'), (req, res) => {

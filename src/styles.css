@@ -199,6 +199,26 @@ p {
   background: #f0f7ff;
 }
 
+.demo-reset-button {
+  white-space: nowrap;
+}
+
+.demo-reset-button:hover:not(:disabled) {
+  border-color: #b5413e;
+  background: #632d2a;
+  color: #fff;
+}
+
+.top-bar .demo-reset-button {
+  color: #fff;
+  border-color: #b5413e;
+}
+
+.demo-reset-login {
+  width: 100%;
+  margin-top: 1rem;
+}
+
 .date {
   margin: 0 0 1rem 0;
   font-size: 1rem;

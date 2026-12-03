@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import DemoResetButton from "./DemoResetButton.jsx";
 
 async function readError(res) {
   const data = await res.json();
@@ -124,6 +125,7 @@ export default function Schedule({ user, onLogout }) {
           <span className="top-bar-user">
             {user.email} ({user.role})
           </span>
+          <DemoResetButton onReset={onLogout} />
           <button onClick={handleLogout} className="btn btn-outline">
             Kirjaudu ulos
           </button>
