@@ -214,12 +214,28 @@ app.post('/api/jobs/:id/action', requireRole('supervisor'), (req, res) => {
   } else if (action === 'unassign') {
     db.prepare("UPDATE jobs SET cleaner_id = NULL, status = 'unassigned' WHERE id = ?").run(job.id);
   } else if (action === 'postpone') {
-    const nextDate = new Date(`${job.job_date}T12:00:00Z`);
-    do {
-      nextDate.setUTCDate(nextDate.getUTCDate() + 1);
-    } while (nextDate.getUTCDay() === 0 || nextDate.getUTCDay() === 6);
-    db.prepare("UPDATE jobs SET job_date = ?, status = 'planned' WHERE id = ?")
-      .run(nextDate.toISOString().slice(0, 10), job.id);
+    const targetDate = req.body?.date;
+    if (typeof targetDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
+      return res.status(400).json({ error: 'Valitse kelvollinen päivä.' });
+    }
+    const parsedDate = new Date(`${targetDate}T12:00:00Z`);
+    if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== targetDate || targetDate <= job.job_date) {
+      return res.status(400).json({ error: 'Valitse keikan alkuperäistä päivää myöhempi päivä.' });
+    }
+    if (job.cleaner_id && db.prepare(
+      'SELECT 1 FROM cleaner_absences WHERE cleaner_id = ? AND absence_date = ?'
+    ).get(job.cleaner_id, targetDate)) {
+      return res.status(409).json({ error: 'Siivooja on merkitty sairaaksi valittuna päivänä.' });
+    }
+    if (job.cleaner_id && db.prepare(`
+      SELECT 1 FROM jobs
+      WHERE cleaner_id = ? AND job_date = ? AND id != ? AND status != 'cancelled'
+        AND time(start_time) < time(?, '+30 minutes')
+        AND time(end_time) > time(?, '-30 minutes')
+    `).get(job.cleaner_id, targetDate, job.id, job.end_time, job.start_time)) {
+      return res.status(409).json({ error: 'Siivooja on jo varattu tähän aikaan valittuna päivänä.' });
+    }
+    db.prepare("UPDATE jobs SET job_date = ?, status = 'planned' WHERE id = ?").run(targetDate, job.id);
   } else {
     return res.status(400).json({ error: 'Tuntematon toiminto.' });
   }

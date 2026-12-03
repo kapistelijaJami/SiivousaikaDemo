@@ -1,28 +1,30 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 export default function Absence({ user, onLogout }) {
-  const [absenceDate, setAbsenceDate] = useState(new Date().toISOString().split('T')[0]);
+  const [absenceDate, setAbsenceDate] = useState(
+    new Date().toISOString().split("T")[0],
+  );
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
 
   async function handleReport(e) {
     e.preventDefault();
-    setMessage('');
-    setError('');
+    setMessage("");
+    setError("");
     setLoading(true);
     try {
-      const res = await fetch('/api/absence', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
+      const res = await fetch("/api/absence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ date: absenceDate }),
       });
       if (res.ok) {
-        setMessage('Poissaolo ilmoitettu onnistuneesti.');
+        setMessage("Poissaolo ilmoitettu onnistuneesti.");
       } else {
         const err = await res.json();
-        setError(err.error || 'Poissaolon ilmoittaminen epäonnistui.');
+        setError(err.error || "Poissaolon ilmoittaminen epäonnistui.");
       }
     } finally {
       setLoading(false);
@@ -30,7 +32,7 @@ export default function Absence({ user, onLogout }) {
   }
 
   async function handleLogout() {
-    await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+    await fetch("/api/logout", { method: "POST", credentials: "include" });
     onLogout();
   }
 
@@ -39,8 +41,12 @@ export default function Absence({ user, onLogout }) {
       <header className="top-bar">
         <div className="top-bar-title">Siivousvuorot</div>
         <div className="top-bar-right">
-          <span className="top-bar-user">{user.email} ({user.role})</span>
-          <button onClick={handleLogout} className="btn btn-outline">Kirjaudu ulos</button>
+          <span className="top-bar-user">
+            {user.email} ({user.role})
+          </span>
+          <button onClick={handleLogout} className="btn btn-outline">
+            Kirjaudu ulos
+          </button>
         </div>
       </header>
       <div className="absence-card">
@@ -50,13 +56,24 @@ export default function Absence({ user, onLogout }) {
           välitetään esihenkilölle.
         </p>
         <label>
-          Päivä<br />
-          <input type="date" value={absenceDate} onChange={e => setAbsenceDate(e.target.value)} required />
+          Päivä
+          <br />
+          <input
+            type="date"
+            value={absenceDate}
+            onChange={(e) => setAbsenceDate(e.target.value)}
+            required
+          />
         </label>
         {error && <p className="error">{error}</p>}
         {message && <p className="success">{message}</p>}
-        <button onClick={handleReport} className="btn" disabled={loading} style={{ marginTop: '1rem' }}>
-          {loading ? 'Lähetetään...' : 'Ilmoita poissaolosta'}
+        <button
+          onClick={handleReport}
+          className="btn"
+          disabled={loading}
+          style={{ marginTop: "1rem" }}
+        >
+          {loading ? "Lähetetään..." : "Ilmoita poissaolosta"}
         </button>
       </div>
     </div>

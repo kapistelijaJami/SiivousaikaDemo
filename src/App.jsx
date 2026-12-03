@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import Login from './Login.jsx';
-import Schedule from './Schedule.jsx';
-import Absence from './Absence.jsx';
+import { useState, useEffect } from "react";
+import Login from "./Login.jsx";
+import Schedule from "./Schedule.jsx";
+import Absence from "./Absence.jsx";
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -9,7 +9,7 @@ export default function App() {
 
   useEffect(() => {
     async function checkSession() {
-      const res = await fetch('/api/me', { credentials: 'include' });
+      const res = await fetch("/api/me", { credentials: "include" });
       if (res.ok) {
         const data = await res.json();
         setUser(data.user);
@@ -39,7 +39,7 @@ export default function App() {
     return <Login onLoginSuccess={handleLogin} />;
   }
 
-  if (user.role === 'cleaner') {
+  if (user.role === "cleaner") {
     return <Absence user={user} onLogout={handleLogout} />;
   }
 
