@@ -71,6 +71,12 @@ p {
   margin-bottom: 1rem;
 }
 
+.success {
+  color: #2e7d32;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
 /* Schedule page */
 .header {
   display: flex;

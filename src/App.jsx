@@ -8,6 +8,10 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [schedule, setSchedule] = useState(null);
   const [scheduleLoading, setScheduleLoading] = useState(false);
+  const [absenceDate, setAbsenceDate] = useState('');
+  const [absenceLoading, setAbsenceLoading] = useState(false);
+  const [absenceMessage, setAbsenceMessage] = useState('');
+  const [absenceError, setAbsenceError] = useState('');
 
   useEffect(() => {
     async function checkSession() {
@@ -43,6 +47,8 @@ export default function App() {
     await fetch("/api/logout", { method: "POST", credentials: "include" });
     setUser(null);
     setSchedule(null);
+    setAbsenceMessage("");
+    setAbsenceError("");
   }
 
   async function fetchSchedule() {
@@ -53,6 +59,25 @@ export default function App() {
       setSchedule(data);
     }
     setScheduleLoading(false);
+  }
+
+  async function reportAbsence() {
+    setAbsenceMessage("");
+    setAbsenceError("");
+    setAbsenceLoading(true);
+    const res = await fetch("/api/absence", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ date: absenceDate }),
+    });
+    if (res.ok) {
+      setAbsenceMessage("Poissaolo ilmoitettu onnistuneesti.");
+    } else {
+      const err = await res.json();
+      setAbsenceError(err.error || "Poissaolon ilmoittaminen epäonnistui.");
+    }
+    setAbsenceLoading(false);
   }
 
   useEffect(() => {
@@ -104,6 +129,53 @@ export default function App() {
               Kirjaudu
             </button>
           </form>
+        </div>
+      </div>
+    );
+  }
+
+  // ---- Cleaner view: absence reporting ----
+  if (user.role === "cleaner") {
+    const today = new Date().toISOString().split("T")[0];
+    if (!absenceDate) setAbsenceDate(today);
+
+    return (
+      <div className="page">
+        <div className="card">
+          <header className="header">
+            <h1>Poissaoloilmoitus</h1>
+            <button onClick={logout} className="btn btn-outline">
+              Kirjaudu ulos
+            </button>
+          </header>
+
+          <p>
+            Ilmoita tästä, jos et pääse töihin valittuna päivänä. Ilmoitus
+            välitetään esihenkilölle.
+          </p>
+
+          <label>
+            Päivä
+            <br />
+            <input
+              type="date"
+              value={absenceDate}
+              onChange={(e) => setAbsenceDate(e.target.value)}
+              required
+            />
+          </label>
+
+          {absenceError && <p className="error">{absenceError}</p>}
+          {absenceMessage && <p className="success">{absenceMessage}</p>}
+
+          <button
+            onClick={reportAbsence}
+            className="btn"
+            disabled={absenceLoading}
+            style={{ marginTop: "1rem" }}
+          >
+            {absenceLoading ? "Lähetetään..." : "Ilmoita poissaolosta"}
+          </button>
         </div>
       </div>
     );
