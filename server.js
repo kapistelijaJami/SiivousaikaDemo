@@ -12,6 +12,7 @@ const port = Number(process.env.PORT || 3000);
 const root = path.dirname(fileURLToPath(import.meta.url));
 const db = new Database(path.join(root, 'demo.db'));
 db.pragma('foreign_keys = ON');
+app.set('trust proxy', 1);
 
 // Seed the database on startup
 db.exec(fs.readFileSync(path.join(root, 'schema.sql'), 'utf8'));
