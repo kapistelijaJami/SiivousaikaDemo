@@ -270,6 +270,17 @@ app.get('/api/test-data', (_req, res) => {
   res.json({ counts, cleaners: allCleaners, sampleJobs });
 });
 
+const distPath = path.join(root, 'dist');
+if (fs.existsSync(path.join(distPath, 'index.html'))) {
+  app.use(express.static(distPath));
+  app.get('*', (req, res, next) => {
+    if (req.path === '/api' || req.path.startsWith('/api/')) return next();
+    res.sendFile(path.join(distPath, 'index.html'), error => {
+      if (error) next(error);
+    });
+  });
+}
+
 app.listen(port, () => {
   console.log('Server running at http://localhost:' + port);
 });
