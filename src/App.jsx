@@ -6,6 +6,8 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [schedule, setSchedule] = useState(null);
+  const [scheduleLoading, setScheduleLoading] = useState(false);
 
   useEffect(() => {
     async function checkSession() {
@@ -40,7 +42,24 @@ export default function App() {
   async function logout() {
     await fetch('/api/logout', { method: 'POST', credentials: 'include' });
     setUser(null);
+    setSchedule(null);
   }
+
+  async function fetchSchedule() {
+    setScheduleLoading(true);
+    const res = await fetch('/api/schedule', { credentials: 'include' });
+    if (res.ok) {
+      const data = await res.json();
+      setSchedule(data);
+    }
+    setScheduleLoading(false);
+  }
+
+  useEffect(() => {
+    if (user) {
+      fetchSchedule();
+    }
+  }, [user]);
 
   if (loading) {
     return (
@@ -50,15 +69,23 @@ export default function App() {
     );
   }
 
-  if (user) {
+  if (!user) {
     return (
       <div className="page">
         <div className="card">
-          <h1>Kirjautunut sisään</h1>
-          <p><strong>Sähköposti:</strong> {user.email}</p>
-          <p><strong>Rooli:</strong> {user.role}</p>
-          <p><strong>Nimi:</strong> {user.name}</p>
-          <button onClick={logout} className="btn">Kirjaudu ulos</button>
+          <h1>Kirjaudu sisään</h1>
+          {error && <p className="error">{error}</p>}
+          <form onSubmit={login}>
+            <label>
+              Sähköposti<br />
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
+            </label>
+            <label style={{ marginTop: '1rem' }}>
+              Salasana<br />
+              <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
+            </label>
+            <button type="submit" className="btn" style={{ marginTop: '1.5rem' }}>Kirjaudu</button>
+          </form>
         </div>
       </div>
     );
@@ -67,19 +94,43 @@ export default function App() {
   return (
     <div className="page">
       <div className="card">
-        <h1>Kirjaudu sisään</h1>
-        {error && <p className="error">{error}</p>}
-        <form onSubmit={login}>
-          <label>
-            Sähköposti<br />
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
-          </label>
-          <label style={{ marginTop: '1rem' }}>
-            Salasana<br />
-            <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
-          </label>
-          <button type="submit" className="btn" style={{ marginTop: '1.5rem' }}>Kirjaudu</button>
-        </form>
+        <header className="header">
+          <h1>Siivousvuorot</h1>
+          <button onClick={logout} className="btn btn-outline">Kirjaudu ulos</button>
+        </header>
+
+        {scheduleLoading && <p>Ladataan vuoroja...</p>}
+
+        {schedule && (
+          <>
+            <p className="date">Päivä: {schedule.date}</p>
+            <h2>Siivoojat ja vuorot</h2>
+            {schedule.cleaners.map(cleaner => {
+              const cleanerJobs = schedule.jobs.filter(j => j.cleaner_id === cleaner.id);
+              return (
+                <section key={cleaner.id} className="cleaner-card">
+                  <h3>
+                    {cleaner.name}
+                    {cleaner.absent && <span className="absent">(poissa)</span>}
+                  </h3>
+                  {cleanerJobs.length > 0 ? (
+                    <ul className="job-list">
+                      {cleanerJobs.map(job => (
+                        <li key={job.id} className="job-item">
+                          <span className="job-time">{job.start_time}–{job.end_time}</span>
+                          <span className="job-customer">{job.customer_name}</span>
+                          <span className="job-service">{job.service_name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="no-jobs">Ei vuoroja tälle päivälle.</p>
+                  )}
+                </section>
+              );
+            })}
+          </>
+        )}
       </div>
     </div>
   );
