@@ -226,3 +226,79 @@ h2 {
   color: #888;
   font-style: italic;
 }
+
+.schedule-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: #666;
+}
+
+.schedule-controls label {
+  width: 220px;
+  margin: 0;
+}
+
+.schedule-controls input {
+  margin-top: 0.35rem;
+}
+
+.cleaner-absent {
+  border-color: #e6b9b2;
+  background: #fff8f6;
+}
+
+.job-needs-reassignment {
+  border-color: #e6b9b2;
+  background: #fffafa;
+}
+
+.replacement-options {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #eee;
+}
+
+.replacement-options > strong {
+  font-size: 0.8rem;
+  color: #a33c32;
+}
+
+.replacement-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.55rem 0;
+}
+
+.replacement-choice {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+  color: #444;
+  font-size: 0.8rem;
+}
+
+.replacement-choice.selected {
+  border-color: #1a73e8;
+  background: #eef5ff;
+  color: #1557b0;
+}
+
+.assign-button {
+  margin-top: 0.25rem;
+  font-size: 0.85rem !important;
+}
+
+.job-assigned {
+  margin-top: 0.4rem;
+  color: #2e7d32;
+  font-size: 0.8rem;
+}
+
+.no-replacements {
+  color: #a33c32;
+  font-size: 0.8rem;
+}
