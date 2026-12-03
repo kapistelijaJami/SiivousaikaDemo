@@ -42,6 +42,8 @@ const CUSTOMERS = [
   [8, 'Lehtonen', 'Myyrmäentie 7, Vantaa', 3, 6],
   [9, 'Rantanen', 'Kauklahdenkatu 14, Espoo', 2, 7],
   [10, 'Mäkelä Oy', 'Aviapolis-tie 2, Vantaa', 3, 8],
+  [11, 'Niemelä', 'Kalevankatu 20, Helsinki', 1, 3],
+  [12, 'Aalto Oy', 'Keilaniementie 7, Espoo', 2, 4],
 ];
 
 // Sama päivämalli joka päivälle: [asiakas, siivooja, alku, loppu, palvelu]
@@ -56,6 +58,8 @@ const DAY_PATTERN = [
   [8, 6, '13:00', '16:00', 'kotisiivous'],      // Tuomas, Lehtonen
   [9, 7, '08:30', '12:30', 'kotisiivous'],      // Pirjo, Rantanen
   [10, 8, '09:00', '13:00', 'toimistosiivous'],  // Hannu, Mäkelä Oy
+  [11, 3, '08:00', '10:00', 'kotisiivous'],     // Sari, Niemelä
+  [12, 4, '08:00', '10:00', 'toimistosiivous'], // Jukka, Aalto Oy
 ];
 
 // Tämän päivän päivämäärä Suomen ajassa muodossa YYYY-MM-DD
