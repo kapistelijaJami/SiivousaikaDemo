@@ -40,8 +40,8 @@ export default function App() {
   }
 
   if (user.role === 'cleaner') {
-    return <Absence onLogout={handleLogout} />;
+    return <Absence user={user} onLogout={handleLogout} />;
   }
 
-  return <Schedule onLogout={handleLogout} />;
+  return <Schedule user={user} onLogout={handleLogout} />;
 }

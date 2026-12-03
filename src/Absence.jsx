@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function Absence({ onLogout }) {
+export default function Absence({ user, onLogout }) {
   const [absenceDate, setAbsenceDate] = useState(new Date().toISOString().split('T')[0]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -36,11 +36,15 @@ export default function Absence({ onLogout }) {
 
   return (
     <div className="page">
-      <div className="card">
-        <header className="header">
-          <h1>Poissaoloilmoitus</h1>
+      <header className="top-bar">
+        <div className="top-bar-title">Siivousvuorot</div>
+        <div className="top-bar-right">
+          <span className="top-bar-user">{user.email} ({user.role})</span>
           <button onClick={handleLogout} className="btn btn-outline">Kirjaudu ulos</button>
-        </header>
+        </div>
+      </header>
+      <div className="card">
+        <h1>Poissaoloilmoitus</h1>
         <p>
           Ilmoita tästä, jos et pääse töihin valittuna päivänä. Ilmoitus
           välitetään esihenkilölle.
