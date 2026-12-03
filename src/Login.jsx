@@ -31,7 +31,7 @@ export default function Login({ onLoginSuccess }) {
 
   return (
     <div className="page">
-      <div className="card" style={{ marginTop: 'auto', marginBottom: 'auto' }}>
+      <div className="login-card" style={{ marginTop: 'auto', marginBottom: 'auto' }}>
         <h1>Kirjaudu sisään</h1>
         {error && <p className="error">{error}</p>}
         <form onSubmit={handleLogin}>

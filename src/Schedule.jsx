@@ -43,30 +43,32 @@ export default function Schedule({ user, onLogout }) {
           <>
             <p className="date">Päivä: {schedule.date}</p>
             <h2>Siivoojat ja vuorot</h2>
-            {schedule.cleaners.map(cleaner => {
-              const cleanerJobs = schedule.jobs.filter(j => j.cleaner_id === cleaner.id);
-              return (
-                <section key={cleaner.id} className="cleaner-card">
-                  <h3>
-                    {cleaner.name}
-                    {cleaner.absent && <span className="absent">(poissa)</span>}
-                  </h3>
-                  {cleanerJobs.length > 0 ? (
-                    <ul className="job-list">
-                      {cleanerJobs.map(job => (
-                        <li key={job.id} className="job-item">
-                          <span className="job-time">{job.start_time}–{job.end_time}</span>
-                          <span className="job-customer">{job.customer_name}</span>
-                          <span className="job-service">{job.service_name}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="no-jobs">Ei vuoroja tälle päivälle.</p>
-                  )}
-                </section>
-              );
-            })}
+            <div className="cleaner-grid">
+              {schedule.cleaners.map(cleaner => {
+                const cleanerJobs = schedule.jobs.filter(j => j.cleaner_id === cleaner.id);
+                return (
+                  <section key={cleaner.id} className="cleaner-card">
+                    <h3>
+                      {cleaner.name}
+                      {cleaner.absent && <span className="absent">(poissa)</span>}
+                    </h3>
+                    {cleanerJobs.length > 0 ? (
+                      <div className="job-grid">
+                        {cleanerJobs.map(job => (
+                          <article key={job.id} className="job-card">
+                            <div className="job-time">{job.start_time}–{job.end_time}</div>
+                            <div className="job-customer">{job.customer_name}</div>
+                            <div className="job-service">{job.service_name}</div>
+                          </article>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="no-jobs">Ei vuoroja tälle päivälle.</p>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
           </>
         )}
       </div>

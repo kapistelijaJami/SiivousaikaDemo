@@ -43,7 +43,7 @@ export default function Absence({ user, onLogout }) {
           <button onClick={handleLogout} className="btn btn-outline">Kirjaudu ulos</button>
         </div>
       </header>
-      <div className="card">
+      <div className="absence-card">
         <h1>Poissaoloilmoitus</h1>
         <p>
           Ilmoita tästä, jos et pääse töihin valittuna päivänä. Ilmoitus
