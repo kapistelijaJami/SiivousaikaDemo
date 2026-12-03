@@ -19,6 +19,8 @@ npm run dev
 
 Avaa sovellus osoitteessa http://localhost:5173.
 
+Sovellus on saatavilla myös osoitteessa https://siivousaikademo.onrender.com/
+
 ## Demotunnukset
 
 - Esihenkilö: `esimies@demo.fi`
