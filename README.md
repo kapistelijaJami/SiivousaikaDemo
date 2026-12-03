@@ -2,6 +2,12 @@
 
 Demo työvuorojen ja siivouskeikkojen hallintaan. Siivooja voi ilmoittaa sairauspoissaolosta, minkä jälkeen esihenkilö voi valita keikalle sopivan sijaisen tai siirtää tai peruuttaa keikan.
 
+## Kuvakaappaus
+
+![Preview](https://github.com/kapistelijaJami/SiivousaikaDemo/blob/4954817335657cf424942aca5cb74b16e09329cc/images/preview.png "Preview")
+
+*Kuvateksti: Esihenkilön aikataulunäkymä, jossa näkyvät päivän työvuorot ja poissaoloon ehdotetut sijaiset.*
+
 ## Käynnistys
 
 Asenna riippuvuudet ja käynnistä kehityspalvelimet:
